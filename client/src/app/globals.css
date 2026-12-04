@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sidebar-w: 260px;
+  --header-h: 64px;
+}
+
+html { font-family: var(--font-inter, 'Inter', sans-serif); }
+
+@layer base {
+  body { @apply bg-gray-50 text-gray-900 antialiased; }
+}
+
+@layer utilities {
+  .tab-num { font-variant-numeric: tabular-nums; }
+  .font-display { font-family: var(--font-space-grotesk, 'Space Grotesk', sans-serif); }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #e5e7eb transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 4px; height: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 999px; }
+}

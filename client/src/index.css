@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --sidebar-w: 260px;
+    --header-h: 64px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', system-ui, sans-serif; @apply bg-gray-50 text-gray-900; }
+  h1,h2,h3,h4,h5,h6 { font-family: 'Space Grotesk', system-ui, sans-serif; }
+}
+
+@layer utilities {
+  .tab-num { font-variant-numeric: tabular-nums; }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #E5E7EB transparent;
+  }
+  .sidebar-width { width: var(--sidebar-w); min-width: var(--sidebar-w); }
+  .header-height { height: var(--header-h); }
+}

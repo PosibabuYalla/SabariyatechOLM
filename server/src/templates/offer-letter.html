@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Offer Letter – {{jobId}}</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  @page {
+    size: A4 portrait;
+    margin: 18mm 14mm 12mm 14mm;
+  }
+
+  html, body {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #1A1A2E;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ── HEADER ─────────────────────────────────── */
+  .header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    page-break-inside: avoid;
+  }
+  .header-logo { max-height: 56px; max-width: 160px; object-fit: contain; }
+  .header-logo-placeholder {
+    font-size: 20px;
+    font-weight: 700;
+    color: #FF6900;
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+  .header-company { text-align: right; }
+  .header-company .company-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0D1117;
+    margin-bottom: 2px;
+  }
+  .header-company p { font-size: 10.5px; color: #555; line-height: 1.6; }
+
+  .header-divider {
+    height: 3px;
+    background: linear-gradient(90deg, #FF6900 0%, #E83224 40%, #0879D1 70%, #00BCEB 100%);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+
+  /* ── DOCUMENT META ───────────────────────────── */
+  .doc-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    page-break-inside: avoid;
+  }
+  .doc-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0D1117;
+    letter-spacing: -0.5px;
+  }
+  .doc-title small { display: block; font-size: 11px; font-weight: 500; color: #0879D1; margin-top: 2px; }
+  .doc-date { font-size: 11px; color: #555; text-align: right; }
+
+  /* ── CANDIDATE BLOCK ─────────────────────────── */
+  .candidate-block {
+    background: #F8F9FC;
+    border-left: 3px solid #0879D1;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    border-radius: 0 6px 6px 0;
+    page-break-inside: avoid;
+  }
+  .candidate-block strong { font-size: 13px; font-weight: 700; color: #0D1117; }
+  .candidate-block p { font-size: 11px; color: #444; margin-top: 2px; line-height: 1.5; }
+
+  /* ── SUBJECT / GREETING ──────────────────────── */
+  .subject-line { font-weight: 600; color: #0D1117; margin-bottom: 10px; }
+  .subject-line span { text-decoration: underline; text-underline-offset: 2px; }
+  .greeting { margin-bottom: 8px; }
+  .intro-para { margin-bottom: 14px; color: #333; }
+
+  /* ── SECTION ─────────────────────────────────── */
+  .section { margin-bottom: 14px; page-break-inside: avoid; }
+  .section-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #0879D1;
+    border-bottom: 1px solid #D0E4F5;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+  }
+
+  /* ── DETAILS TABLE ───────────────────────────── */
+  .details-table { width: 100%; border-collapse: collapse; }
+  .details-table td {
+    padding: 5px 8px;
+    font-size: 11.5px;
+    vertical-align: top;
+    border-bottom: 1px solid #EEF0F4;
+  }
+  .details-table td:first-child { font-weight: 600; color: #333; width: 44%; white-space: nowrap; }
+  .details-table td:last-child  { color: #0D1117; }
+  .details-table tr:last-child td { border-bottom: none; }
+
+  /* ── COMPENSATION TABLE ──────────────────────── */
+  .comp-table { width: 100%; border-collapse: collapse; border-radius: 6px; overflow: hidden; }
+  .comp-table th {
+    background: #0879D1;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 7px 10px;
+    text-align: left;
+  }
+  .comp-table td {
+    padding: 7px 10px;
+    font-size: 11.5px;
+    border-bottom: 1px solid #EEF0F4;
+    vertical-align: top;
+  }
+  .comp-table tr:nth-child(even) td { background: #F8F9FC; }
+  .comp-table td:first-child { font-weight: 600; color: #333; width: 55%; }
+  .comp-table td:last-child { color: #0D1117; font-weight: 600; }
+  .comp-table .total-row td { background: #FFF3EC; font-weight: 700; border-top: 2px solid #FF6900; }
+
+  /* ── RESPONSIBILITIES ────────────────────────── */
+  .resp-list { padding-left: 20px; }
+  .resp-list li { margin-bottom: 4px; font-size: 11.5px; color: #333; }
+
+  /* ── TERMS ───────────────────────────────────── */
+  .terms-block { margin-bottom: 10px; page-break-inside: avoid; }
+  .terms-block h4 { font-size: 11px; font-weight: 700; color: #333; margin-bottom: 3px; }
+  .terms-block p  { font-size: 11px; color: #444; line-height: 1.6; }
+
+  /* ── ACCEPTANCE ──────────────────────────────── */
+  .acceptance-box {
+    background: #F0F7FF;
+    border: 1px solid #BDD9F5;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    page-break-inside: avoid;
+  }
+  .acceptance-box p { font-size: 11px; color: #333; }
+
+  /* ── SIGNATURE BLOCK ─────────────────────────── */
+  .signature-block {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 20px;
+    page-break-inside: avoid;
+  }
+  .sig-side { flex: 1; }
+  .sig-label { font-size: 10.5px; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .sig-line { border-bottom: 1px solid #9AA3B2; height: 40px; margin-bottom: 5px; display: flex; align-items: flex-end; }
+  .sig-image { max-height: 50px; max-width: 140px; object-fit: contain; display: block; margin-bottom: 2px; }
+  .sig-name { font-size: 11.5px; font-weight: 600; color: #0D1117; }
+  .sig-desig { font-size: 10.5px; color: #555; }
+
+  /* ── STACKED SIGNATURE ───────────────────────── */
+  .signature-stacked .sig-side { max-width: 220px; }
+
+  /* ── FOOTER ──────────────────────────────────── */
+  .footer {
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid #DDE1E8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    page-break-inside: avoid;
+  }
+  .footer-left { font-size: 10px; color: #777; }
+  .footer-right { font-size: 10px; color: #777; text-align: right; }
+  .footer-divider {
+    height: 2px;
+    background: linear-gradient(90deg, #FF6900 0%, #0879D1 50%, #00BCEB 100%);
+    margin-bottom: 6px;
+    border-radius: 2px;
+  }
+
+  /* ── PAGE BREAK PREVENTION ───────────────────── */
+  h3, h4, .section-title { page-break-after: avoid; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  {{#if logoUrl}}
+  <img class="header-logo" src="{{logoUrl}}" alt="{{companyName}}">
+  {{else}}
+  <div class="header-logo-placeholder">{{companyName}}</div>
+  {{/if}}
+  <div class="header-company">
+    <div class="company-name">{{companyName}}</div>
+    <p>{{address.line1}}, {{address.city}}, {{address.state}} {{address.pincode}}</p>
+    <p>{{email}} | {{phone}}</p>
+    <p>{{website}}</p>
+  </div>
+</div>
+<div class="header-divider"></div>
+
+<!-- DOCUMENT META -->
+<div class="doc-meta">
+  <div>
+    <div class="doc-title">Employment Offer Letter<small>Ref: {{jobId}}</small></div>
+  </div>
+  <div class="doc-date">
+    <strong>Date:</strong> {{offerDate}}<br>
+    Document v{{documentVersion}}
+  </div>
+</div>
+
+<!-- CANDIDATE BLOCK -->
+<div class="candidate-block">
+  <strong>{{candidateName}}</strong>
+  <p>{{candidateAddress}}, {{candidateCity}}, {{candidateState}} – {{candidatePincode}}</p>
+  <p>Email: {{candidateEmail}} | Phone: {{candidatePhone}}</p>
+</div>
+
+<!-- SUBJECT & GREETING -->
+<p class="subject-line">Subject: <span>Employment Offer – {{designation}}</span></p>
+<p class="greeting">Dear {{candidateName}},</p>
+<p class="intro-para">{{introParagraph}}</p>
+
+<!-- 1. EMPLOYMENT DETAILS -->
+<div class="section">
+  <div class="section-title">1. Employment Details</div>
+  <table class="details-table">
+    <tr><td>Designation</td><td>{{designation}}</td></tr>
+    <tr><td>Department</td><td>{{department}}</td></tr>
+    <tr><td>Employment Type</td><td>{{employmentType}}</td></tr>
+    <tr><td>Work Arrangement</td><td>{{workArrangement}}</td></tr>
+    <tr><td>Work Location</td><td>{{workLocation}}</td></tr>
+    <tr><td>Reporting Manager</td><td>{{reportingManager}}</td></tr>
+    <tr><td>Expected Joining Date</td><td>{{joiningDate}}</td></tr>
+    <tr><td>Working Days</td><td>{{workingDays}}</td></tr>
+    <tr><td>Working Hours</td><td>{{workingHours}}</td></tr>
+    <tr><td>Weekly Off</td><td>{{weeklyOff}}</td></tr>
+    <tr><td>Probation Period</td><td>{{probationPeriod}}</td></tr>
+    <tr><td>Notice Period</td><td>{{noticePeriod}}</td></tr>
+  </table>
+</div>
+
+<!-- 2. COMPENSATION -->
+<div class="section">
+  <div class="section-title">2. Compensation Structure</div>
+  {{#if isFixed}}
+  <table class="comp-table">
+    <thead><tr><th>Component</th><th>Amount</th></tr></thead>
+    <tbody>
+      <tr><td>Monthly Gross Salary</td><td>{{monthlySalary}} per month</td></tr>
+      <tr><td>Monthly Business Target</td><td>{{monthlyTarget}} projects</td></tr>
+    </tbody>
+  </table>
+  {{else}}
+  <table class="comp-table">
+    <thead><tr><th>Commission Component</th><th>Rate</th></tr></thead>
+    <tbody>
+      <tr><td>Company-Generated Lead Commission</td><td>{{commissionCompany}}%</td></tr>
+      <tr><td>Self-Generated Lead Commission</td><td>{{commissionSelf}}%</td></tr>
+      <tr><td>Commission Eligibility</td><td>{{commissionEligibility}}</td></tr>
+      <tr><td>Commission Calculation</td><td>{{commissionCalculation}}</td></tr>
+      <tr><td>Payout Frequency</td><td>{{commissionPayoutFrequency}}</td></tr>
+      <tr><td>Payout Conditions</td><td>{{commissionPayoutConditions}}</td></tr>
+    </tbody>
+  </table>
+  {{/if}}
+</div>
+
+<!-- 3. RESPONSIBILITIES -->
+<div class="section">
+  <div class="section-title">3. Roles &amp; Responsibilities</div>
+  <ul class="resp-list">
+    {{#each responsibilities}}
+    <li>{{this}}</li>
+    {{/each}}
+  </ul>
+</div>
+
+<!-- 4. TERMS & CONDITIONS -->
+<div class="section">
+  <div class="section-title">4. Terms &amp; Conditions</div>
+  {{#each terms}}
+  <div class="terms-block">
+    <h4>{{name}}</h4>
+    <p>{{content}}</p>
+  </div>
+  {{/each}}
+</div>
+
+<!-- 5. ACCEPTANCE -->
+<div class="acceptance-box">
+  <p><strong>Offer Acceptance:</strong> This offer is valid for <strong>{{acceptanceDays}} days</strong> from the date of this letter.
+  Please sign and return this document or send a written confirmation to <strong>{{companyEmail}}</strong>
+  to indicate your acceptance. This offer becomes void if acceptance is not received within the stipulated period.</p>
+</div>
+
+{{closingParagraph}}
+
+<!-- SIGNATURE BLOCK -->
+<div class="signature-block {{signatureLayout}}">
+  <div class="sig-side">
+    <div class="sig-label">For {{companyName}}</div>
+    {{#if showSignatureImage}}
+    <img class="sig-image" src="{{signatureUrl}}" alt="Signature">
+    {{else}}
+    <div class="sig-line"></div>
+    {{/if}}
+    <div class="sig-name">{{signatoryName}}</div>
+    <div class="sig-desig">{{signatoryDesignation}}</div>
+  </div>
+  <div class="sig-side">
+    <div class="sig-label">Candidate Acceptance</div>
+    <div class="sig-line"></div>
+    <div class="sig-name">{{candidateName}}</div>
+    <div class="sig-desig">Date: _______________</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-divider" style="display:none"></div>
+  <div class="footer-left">{{companyEmail}} | {{companyWebsite}}</div>
+  <div class="footer-right">Generated: {{generatedAt}} | v{{documentVersion}}</div>
+</div>
+
+</body>
+</html>
